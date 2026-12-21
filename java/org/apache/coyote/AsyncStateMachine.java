@@ -226,7 +226,7 @@ public class AsyncStateMachine {
     }
 
     public boolean isAsyncError() {
-        return state == AsyncState.ERROR;
+        return state == AsyncState.ERROR || state == AsyncState.MUST_ERROR;
     }
 
     public boolean isCompleting() {
