@@ -184,6 +184,23 @@ public class TestParameters {
     }
 
     @Test
+    public void testSizeNotIncrementedPastLimit() {
+        Parameters p = new Parameters();
+        p.setLimit(2);
+        p.addParameter("foo1", "value1");
+        p.addParameter("foo2", "value2");
+        try {
+            p.addParameter("foo3", "value3");
+            Assert.fail("Adding a parameter past the limit must fail");
+        } catch (IllegalStateException expected) {
+            // Expected
+        }
+        // A rejected parameter must not be counted, or Request.parseParts()
+        // computes a negative (unlimited) part limit
+        Assert.assertEquals(2, p.size());
+    }
+
+    @Test
     public void testAddParametersLimit() {
         Parameters p = new Parameters();
 
