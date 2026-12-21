@@ -93,6 +93,7 @@ public class SecureNioChannel extends NioChannel  {
         sslEngine = null;
         sniComplete = false;
         handshakeComplete = false;
+        needHandshakeWrap = false;
         closed = false;
         closing = false;
         netInBuffer.clear();
